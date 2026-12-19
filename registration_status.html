@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Check Registration Status | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Check Registration Status</h1>
+    <p>Enter your 12-character registration reference (e.g., <code>REG-A7C9D2F1</code>). Both lowercase and uppercase are accepted.</p>
+
+    <form method="post" action="{% url 'workshops:registration_status' %}" novalidate>
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.registration_id.id_for_label }}">Registration ID</label>
+            {{ form.registration_id }}
+            {{ form.registration_id.errors }}
+        </div>
+        <button type="submit" class="btn btn-primary">Check status</button>
+    </form>
+
+    {% if not_found_id %}
+        <div class="alert alert-warning" style="margin-top: 1.5rem;">
+            No registration was found for reference <strong>{{ not_found_id }}</strong>. Please check the ID and try again.
+        </div>
+    {% endif %}
+
+    {% if registration %}
+        <div style="margin-top: 1.5rem;">
+            <h2>Registration Details</h2>
+            <table class="detail-table">
+                <tr>
+                    <th>Registration ID</th>
+                    <td><span class="code-pill">{{ registration.registration_id }}</span></td>
+                </tr>
+                <tr>
+                    <th>Workshop Title</th>
+                    <td>{{ registration.workshop.workshop_code }} &mdash; {{ registration.workshop.title }}</td>
+                </tr>
+                <tr>
+                    <th>Current Status</th>
+                    <td>
+                        <span class="badge badge-{{ registration.status|lower }}">{{ registration.status }}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Submission Date</th>
+                    <td>{{ registration.submitted_at }}</td>
+                </tr>
+            </table>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Workshop Registration Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="{% url 'workshops:catalog' %}" class="brand">Workshop Registration Portal</a>
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="{% url 'workshops:catalog' %}" class="{% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">Workshops</a>
+                <a href="{% url 'workshops:register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">Register</a>
+                <a href="{% url 'workshops:registration_status' %}" class="{% if request.resolver_match.url_name == 'registration_status' %}active{% endif %}">Check Status</a>
+                <a href="https://t.me/PTCABbot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+                <a href="{% url 'admin:index' %}">Staff Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Workshop Registration Portal &mdash; Browse workshops, apply online, check status, or chat with <a href="https://t.me/PTCABbot" target="_blank" rel="noopener noreferrer">@PTCABbot</a>.
+        </div>
+    </footer>
+</body>
+</html>

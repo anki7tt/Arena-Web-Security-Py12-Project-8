@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ workshop.title }} | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <div class="card-header-row">
+        <span class="code-pill">{{ workshop.workshop_code }}</span>
+        {% if workshop.registration_open %}
+            <span class="badge badge-open">Registration Open</span>
+        {% else %}
+            <span class="badge badge-closed">Registration Closed</span>
+        {% endif %}
+    </div>
+
+    <h1>{{ workshop.title }}</h1>
+    <p>{{ workshop.description }}</p>
+
+    <table class="detail-table">
+        <tr>
+            <th>Workshop Code</th>
+            <td>{{ workshop.workshop_code }}</td>
+        </tr>
+        <tr>
+            <th>Duration</th>
+            <td>{{ workshop.duration }}</td>
+        </tr>
+        <tr>
+            <th>Venue</th>
+            <td>{{ workshop.venue }}</td>
+        </tr>
+        <tr>
+            <th>Scheduled Date</th>
+            <td>{{ workshop.scheduled_date }}</td>
+        </tr>
+        <tr>
+            <th>Availability</th>
+            <td>{% if workshop.registration_open %}Open for applications{% else %}Closed{% endif %}</td>
+        </tr>
+    </table>
+
+    {% if workshop.registration_open %}
+        <a href="{% url 'workshops:register' %}?workshop={{ workshop.pk }}" class="btn btn-primary">
+            Apply for this workshop
+        </a>
+    {% else %}
+        <div class="alert alert-warning">
+            Registration for this workshop is currently closed and no new applications are being accepted.
+        </div>
+    {% endif %}
+
+    <a href="{% url 'workshops:catalog' %}" class="btn btn-secondary">Back to Catalog</a>
+</div>
+{% endblock %}

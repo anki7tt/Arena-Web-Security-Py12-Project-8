@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Register for a Workshop | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Workshop Registration</h1>
+    <p>Complete the form below to submit your application. No account sign-in is required.</p>
+
+    {% if closed_notice %}
+        <div class="alert alert-warning">{{ closed_notice }}</div>
+    {% endif %}
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-error">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'workshops:register' %}" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.full_name.id_for_label }}">Full name</label>
+            {{ form.full_name }}
+            {{ form.full_name.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.phone.id_for_label }}">Phone</label>
+            {{ form.phone }}
+            {{ form.phone.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.workshop.id_for_label }}">Workshop</label>
+            {{ form.workshop }}
+            {{ form.workshop.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.message.id_for_label }}">Message (optional)</label>
+            {{ form.message }}
+            {{ form.message.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Registration</button>
+        <a href="{% url 'workshops:catalog' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
